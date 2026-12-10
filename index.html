@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>图片 / 视频（HappyWan）生成页点位图</title>
+<title>图片生成页点位图</title>
 <style>
   :root { --bg:#0f1110; --card:#181b19; --line:#2a2e2b; --text:#e8ece9; --muted:#9aa39d; --accent:#7ee35c; --warn:#f5a623; }
   * { box-sizing:border-box; }
@@ -39,9 +39,9 @@
 </head>
 <body>
 <main>
-  <h1>图片 / 视频（HappyWan）生成页点位图</h1>
-  <p class="lead"><b>一句话：</b>生成页按「曝光 → 点击 → 结果」三步上报，三步共用一个 <code>entry_id</code>（每个场景 + 模型的视图一个），PostHog 里一条漏斗就能按模型、能力、比例、分辨率、时长拆开看；失败再按 <code>error_category</code> 分清是模型方的问题还是我们自己的问题。</p>
-  <p class="lead">区域名沿用年终商业化触点（nexu-io/opengame#815）的 <code>model_picker</code>、<code>generation_params</code>；ye_03 / ye_05 / ye_08 / ye_10 / ye_11 这些商业化触点已有埋点，本页不重复。截图来自本地 Studio，画廊卡片和生成失败是 mock 状态。</p>
+  <h1>图片生成页点位图</h1>
+  <p class="lead"><b>一句话：</b>生成页按「曝光 → 点击 → 结果」三步上报，三步共用一个 <code>entry_id</code>（每个场景 + 模型的视图一个），PostHog 里一条漏斗就能按模型、能力、比例、分辨率拆开看；失败再按 <code>error_category</code> 分清是模型方的问题还是我们自己的问题。</p>
+  <p class="lead">区域名沿用年终商业化触点（nexu-io/opengame#815）的 <code>model_picker</code>、<code>generation_params</code>；ye_03 / ye_05 / ye_08 / ye_10 / ye_11 这些商业化触点已有埋点，本页不重复。截图来自本地 Studio 的<b>云端模式</b>（<code>MOTION_DEPLOYMENT_MODE=cloud</code>，已登录 OpenDesign 账号，云端模型，套餐门槛真实触发）；画廊 mock 卡片、生成失败和 429 是 mock 状态。视频页共用同一套组件，事件带 modality=video，HappyWan 专门的点位另开 PR。</p>
   <div class="flow">
     <span>① 曝光 <code>surface_view</code> · asset_create / composer</span><i>→</i>
     <span>② 点击 <code>ui_click</code>（同一 entry_id）</span><i>→</i>
@@ -49,127 +49,100 @@
   </div>
 
   <section>
-    <h2>A · 图片创作页（/create/text-to-image）</h2>
-    <p>底部生成框：能力标签、模型下拉、比例 / 分辨率、生成按钮。</p>
+    <h2>A · 图片创作页（/create/text-to-image，云端模式）</h2>
+    <p>底部生成框：能力标签、模型下拉、比例 / 分辨率、生成按钮；以及生成结果。</p>
     <div class="shots">
-      <figure><div class="shot"><img src="img/image-composer.jpg" alt="图片生成框">
-        <span class="pin" style="left:50%;top:86.5%">A0</span>
-        <span class="pin" style="left:48%;top:78.5%">A1</span>
-        <span class="pin" style="left:17%;top:93.7%">A2</span>
-        <span class="pin" style="left:42%;top:93.7%">A3</span>
-        <span class="pin" style="left:47%;top:93.7%">A4</span>
-        <span class="pin" style="left:88%;top:93.7%">A5</span>
-      </div><figcaption>生成框（提交被 429 拒绝后的提示为 mock）</figcaption></figure>
-      <figure><div class="shot"><img src="img/image-job-failed.jpg" alt="图片生成失败">
-        <span class="pin r" style="left:14%;top:38%">A6</span>
+      <figure><div class="shot"><img src="img/cloud-composer.jpg" alt="图片生成框">
+        <span class="pin" style="left:8%;top:85.3%">A0</span>
+        <span class="pin" style="left:32%;top:78.7%">A1</span>
+        <span class="pin" style="left:17%;top:93.5%">A2</span>
+        <span class="pin" style="left:42%;top:93.5%">A3</span>
+        <span class="pin" style="left:47%;top:93.5%">A4</span>
+        <span class="pin" style="left:88%;top:93.5%">A5</span>
+      </div><figcaption>生成框（已登录，模型来自 OpenDesign 云端）</figcaption></figure>
+      <figure><div class="shot"><img src="img/cloud-model-picker.jpg" alt="云端模型下拉">
+        <span class="pin" style="left:17%;top:93.5%">A2</span>
+      </div><figcaption>云端模型下拉</figcaption></figure>
+      <figure><div class="shot"><img src="img/cloud-resolution-lock.jpg" alt="分辨率带锁">
+        <span class="pin" style="left:55%;top:87.3%">A4</span>
+      </div><figcaption>分辨率：2K 带锁（当前套餐不含）</figcaption></figure>
+      <figure><div class="shot"><img src="img/cloud-resolution-gate.jpg" alt="升级弹窗">
+        <span class="pin r" style="left:50%;top:27%">G</span>
+      </div><figcaption>点带锁档位 → 已有升级弹窗（studio_res_gate，本 PR 不重复埋）</figcaption></figure>
+      <figure><div class="shot"><img src="img/cloud-job-failed.jpg" alt="生成失败">
+        <span class="pin r" style="left:13.5%;top:38%">A6</span>
       </div><figcaption>生成失败卡片（mock：内容被拒 CONTENT_BLOCKED）</figcaption></figure>
+      <figure><div class="shot"><img src="img/cloud-submit-429.jpg" alt="提交被拒">
+        <span class="pin r" style="left:50%;top:11.3%">A5</span>
+      </div><figcaption>提交被拒（mock：HTTP 429 → failure_reason=rate_limited）</figcaption></figure>
     </div>
     <table>
       <tr><th></th><th>点位</th><th>位置</th><th>事件 · area / element</th><th>关键字段</th></tr>
-      <tr><td><span class="n">A0</span></td><td>生成框曝光</td><td>生成框整体</td><td><code>surface_view</code> · asset_create / composer</td><td>entry_id、model_id、capability_id、modality</td></tr>
-      <tr><td><span class="n">A1</span></td><td>能力切换</td><td>生成框上方标签</td><td><code>ui_click</code> · asset_create / capability_switch</td><td>from_capability_id → capability_id</td></tr>
+      <tr><td><span class="n">A0</span></td><td>生成框曝光</td><td>生成框整体</td><td><code>surface_view</code> · asset_create / composer</td><td>entry_id、model_id、capability_id、modality；每个（场景，模型）一次</td></tr>
+      <tr><td><span class="n">A1</span></td><td>能力切换</td><td>生成框上方标签</td><td><code>ui_click</code> · asset_create / capability_switch</td><td>from_capability_id → capability_id，带离开那次曝光的 entry_id</td></tr>
       <tr><td><span class="n">A2</span></td><td>模型下拉 / 选模型</td><td>模型下拉</td><td>model_picker / model_picker_open、model_select</td><td>from_model_id → model_id</td></tr>
       <tr><td><span class="n">A3</span></td><td>比例</td><td>参数浮层</td><td>generation_params / aspect_select</td><td>aspect</td></tr>
-      <tr><td><span class="n">A4</span></td><td>分辨率</td><td>参数浮层</td><td>generation_params / resolution_select</td><td>resolution、blocked（锁定档位被拦）</td></tr>
-      <tr><td><span class="n">A5</span></td><td>生成</td><td>输入区右下</td><td>asset_create / generate_click → submit_result</td><td>aspect、resolution、batch_count、reference_count、prompt_length_bucket、interaction_method；失败带 failure_reason</td></tr>
-      <tr><td><span class="n r">A6</span></td><td>任务结果</td><td>画廊里的生成卡片</td><td><code>asset_generation_job_result</code></td><td>outcome、duration_ms、job_id、error_category、error_code</td></tr>
+      <tr><td><span class="n">A4</span></td><td>分辨率</td><td>参数浮层</td><td>generation_params / resolution_select</td><td>resolution、blocked（点了带锁档位）</td></tr>
+      <tr><td><span class="n">A5</span></td><td>生成</td><td>输入区右下</td><td>asset_create / generate_click → <code>asset_generation_submit_result</code></td><td>aspect、resolution、batch_count、reference_count、prompt_length_bucket、interaction_method；失败带 failure_reason</td></tr>
+      <tr><td><span class="n r">A6</span></td><td>任务结果</td><td>画廊里的生成卡片</td><td><code>asset_generation_job_result</code>（新）</td><td>outcome、duration_ms、job_id、error_category、error_code；只报本页提交的任务</td></tr>
     </table>
-    <p class="note">另有 <code>composer_toggle</code>（生成框收起 / 展开，只在画廊有内容时出现）。</p>
+    <p class="note">另有 <code>composer_toggle</code>（生成框收起 / 展开，只在画廊有内容时出现）。G 是已有的升级弹窗埋点，不在本 PR 范围。</p>
   </section>
 
   <section>
-    <h2>B · 视频创作页 · HappyWan（/create/text-to-video?model=account:happywan）</h2>
-    <p>左侧栏：能力标签、模型、参考素材 / 首尾帧、时长 / 比例 / 分辨率、生成。HappyWan 没有音频开关。</p>
-    <div class="shots">
-      <figure><div class="shot"><img src="img/video-model-picker.jpg" alt="HappyWan 模型下拉">
-        <span class="pin" style="left:16%;top:15.8%">B1</span>
-        <span class="pin" style="left:6%;top:43%">B2</span>
-        <span class="pin" style="left:48%;top:82%">B2</span>
-      </div><figcaption>模型下拉，选中 happywan</figcaption></figure>
-      <figure><div class="shot"><img src="img/video-frames.jpg" alt="首尾帧">
-        <span class="pin" style="left:24%;top:57.7%">B3</span>
-        <span class="pin" style="left:9%;top:71%">B4</span>
-        <span class="pin" style="left:24%;top:71%">B4</span>
-      </div><figcaption>参考素材 / 首尾帧切换与上传槽</figcaption></figure>
-      <figure><div class="shot"><img src="img/video-params.jpg" alt="时长比例分辨率">
-        <span class="pin" style="left:6%;top:83%">B5</span>
-        <span class="pin" style="left:17.5%;top:83%">B6</span>
-        <span class="pin" style="left:27%;top:83%">B7</span>
-      </div><figcaption>参数卡片（分辨率浮层打开）</figcaption></figure>
-      <figure><div class="shot"><img src="img/video-job-failed.jpg" alt="HappyWan 生成失败">
-        <span class="pin" style="left:16%;top:95.8%">B8</span>
-        <span class="pin r" style="left:50%;top:48%">B9</span>
-      </div><figcaption>生成失败（mock：上游拒绝参数 INVALID_REQUEST）</figcaption></figure>
-    </div>
-    <table>
-      <tr><th></th><th>点位</th><th>位置</th><th>事件 · area / element</th><th>关键字段</th></tr>
-      <tr><td><span class="n">B0</span></td><td>侧栏曝光</td><td>左侧栏整体</td><td><code>surface_view</code> · asset_create / composer</td><td>entry_id、model_id=happywan、modality=video</td></tr>
-      <tr><td><span class="n">B1</span></td><td>能力切换</td><td>顶部能力标签（创建视频 / 图生视频 / 运镜控制 / 多镜头）</td><td>asset_create / capability_switch</td><td>from_capability_id → capability_id</td></tr>
-      <tr><td><span class="n">B2</span></td><td>模型下拉 / 选模型</td><td>模型行 → 下拉</td><td>model_picker / model_picker_open、model_select</td><td>happywan、happywan-lite 原样上报</td></tr>
-      <tr><td><span class="n">B3</span></td><td>参考素材 / 首尾帧</td><td>参考区标签</td><td>asset_create / video_media_mode</td><td>video_media_mode=reference|frames</td></tr>
-      <tr><td><span class="n">B4</span></td><td>首帧 / 尾帧 / 参考图</td><td>上传槽</td><td>已有 add_reference（新增字段）</td><td>reference_role=first_frame|last_frame|reference</td></tr>
-      <tr><td><span class="n">B5</span></td><td>时长</td><td>参数卡片</td><td>generation_params / duration_select</td><td>duration_seconds；<code>-1</code> / auto 报 duration_auto=true</td></tr>
-      <tr><td><span class="n">B6</span></td><td>比例</td><td>参数卡片</td><td>generation_params / aspect_select</td><td>aspect；「自动适配」(adaptive) 报 auto</td></tr>
-      <tr><td><span class="n">B7</span></td><td>分辨率</td><td>参数卡片</td><td>generation_params / resolution_select</td><td>480p / 720p / 1080p</td></tr>
-      <tr><td><span class="n">B8</span></td><td>生成</td><td>侧栏底部</td><td>asset_create / generate_click → submit_result</td><td>同图片，另带 duration_seconds / duration_auto</td></tr>
-      <tr><td><span class="n r">B9</span></td><td>任务结果</td><td>画廊里的生成卡片</td><td><code>asset_generation_job_result</code></td><td>同图片，另带时长</td></tr>
-    </table>
-  </section>
-
-  <section>
-    <h2>C · 生成画廊（图片和视频共用）</h2>
+    <h2>B · 生成画廊（图片和视频共用）</h2>
     <p>右侧 / 上方的生成记录：搜索、筛选、排序、密度、卡片动作、大图预览。全部 area=asset_gallery，带卡片位置 position。</p>
     <div class="shots">
       <figure><div class="shot"><img src="img/image-gallery-filter.jpg" alt="画廊筛选">
-        <span class="pin" style="left:17%;top:23.5%">C1</span>
-        <span class="pin" style="left:44%;top:23.5%">C2</span>
-        <span class="pin" style="left:66%;top:23.5%">C3</span>
-        <span class="pin" style="left:57%;top:38.5%">C4</span>
-        <span class="pin" style="left:65%;top:30.2%">C5</span>
-        <span class="pin" style="left:75.5%;top:23.5%">C6</span>
-        <span class="pin" style="left:92.7%;top:23.5%">C7</span>
+        <span class="pin" style="left:17%;top:23.5%">B1</span>
+        <span class="pin" style="left:44%;top:23.5%">B2</span>
+        <span class="pin" style="left:66%;top:23.5%">B3</span>
+        <span class="pin" style="left:57%;top:38.5%">B4</span>
+        <span class="pin" style="left:65%;top:30.2%">B5</span>
+        <span class="pin" style="left:75.5%;top:23.5%">B6</span>
+        <span class="pin" style="left:92.7%;top:23.5%">B7</span>
       </div><figcaption>画廊工具栏和筛选浮层（卡片为 mock 素材）</figcaption></figure>
       <figure><div class="shot"><img src="img/image-lightbox.jpg" alt="大图预览">
-        <span class="pin" style="left:94.7%;top:53.3%">C8</span>
-        <span class="pin" style="left:7%;top:96.5%">C9</span>
-        <span class="pin" style="left:67.7%;top:95%">C10</span>
-        <span class="pin" style="left:78.5%;top:95%">C11</span>
-        <span class="pin" style="left:90.2%;top:95%">C12</span>
+        <span class="pin" style="left:94.7%;top:53.3%">B8</span>
+        <span class="pin" style="left:7%;top:96.5%">B9</span>
+        <span class="pin" style="left:67.7%;top:95%">B10</span>
+        <span class="pin" style="left:78.5%;top:95%">B11</span>
+        <span class="pin" style="left:90.2%;top:95%">B12</span>
       </div><figcaption>大图预览（mock 素材）</figcaption></figure>
     </div>
     <table>
       <tr><th></th><th>点位</th><th>位置</th><th>element</th><th>关键字段</th></tr>
-      <tr><td><span class="n">C1</span></td><td>创作指南 / 生成记录</td><td>画廊左上</td><td>gallery_tab</td><td>gallery_tab=guide|history</td></tr>
-      <tr><td><span class="n">C2</span></td><td>搜索</td><td>工具栏</td><td>search_open、search_submit（防抖 1 秒）</td><td>只报 has_query、result_count，不报搜索词</td></tr>
-      <tr><td><span class="n">C3</span></td><td>筛选</td><td>工具栏</td><td>filter_open</td><td>—</td></tr>
-      <tr><td><span class="n">C4</span></td><td>筛选项</td><td>筛选浮层</td><td>filter_select</td><td>filter_type=model|date|ratio；filter_model_id / filter_value / aspect</td></tr>
-      <tr><td><span class="n">C5</span></td><td>重置 / 清除筛选</td><td>筛选浮层右上、工具栏</td><td>filter_reset</td><td>—</td></tr>
-      <tr><td><span class="n">C6</span></td><td>排序</td><td>工具栏</td><td>sort_change</td><td>gallery_sort=newest|oldest|name</td></tr>
-      <tr><td><span class="n">C7</span></td><td>密度</td><td>工具栏右侧</td><td>density_change</td><td>density=compact|comfortable|large</td></tr>
-      <tr><td><span class="n">C8</span></td><td>上一张 / 下一张</td><td>大图两侧、方向键</td><td>preview_previous、preview_next</td><td>position（目标卡片）</td></tr>
-      <tr><td><span class="n">C9</span></td><td>切换版本</td><td>大图左下</td><td>switch_version</td><td>position</td></tr>
-      <tr><td><span class="n">C10</span></td><td>重填提示词</td><td>大图 / 卡片菜单</td><td>reuse_prompt</td><td>position</td></tr>
-      <tr><td><span class="n">C11</span></td><td>用作引用</td><td>大图 / 卡片菜单</td><td>use_as_reference</td><td>position</td></tr>
-      <tr><td><span class="n">C12</span></td><td>用作视频首帧 / 续写尾帧</td><td>大图 / 卡片</td><td>use_first_frame、continue_last_frame</td><td>position</td></tr>
+      <tr><td><span class="n">B1</span></td><td>创作指南 / 生成记录</td><td>画廊左上</td><td>gallery_tab</td><td>gallery_tab=guide|history</td></tr>
+      <tr><td><span class="n">B2</span></td><td>搜索</td><td>工具栏</td><td>search_open、search_submit（防抖 1 秒）</td><td>只报 has_query、result_count，不报搜索词</td></tr>
+      <tr><td><span class="n">B3</span></td><td>筛选</td><td>工具栏</td><td>filter_open</td><td>—</td></tr>
+      <tr><td><span class="n">B4</span></td><td>筛选项</td><td>筛选浮层</td><td>filter_select</td><td>filter_type=model|date|ratio；filter_model_id / filter_value / aspect</td></tr>
+      <tr><td><span class="n">B5</span></td><td>重置 / 清除筛选</td><td>筛选浮层右上、工具栏</td><td>filter_reset</td><td>—</td></tr>
+      <tr><td><span class="n">B6</span></td><td>排序</td><td>工具栏</td><td>sort_change</td><td>gallery_sort=newest|oldest|name</td></tr>
+      <tr><td><span class="n">B7</span></td><td>密度</td><td>工具栏右侧</td><td>density_change</td><td>density=compact|comfortable|large</td></tr>
+      <tr><td><span class="n">B8</span></td><td>上一张 / 下一张</td><td>大图两侧、方向键</td><td>preview_previous、preview_next</td><td>position（目标卡片）</td></tr>
+      <tr><td><span class="n">B9</span></td><td>切换版本</td><td>大图左下</td><td>switch_version</td><td>position</td></tr>
+      <tr><td><span class="n">B10</span></td><td>重填提示词</td><td>大图 / 卡片菜单</td><td>reuse_prompt</td><td>position</td></tr>
+      <tr><td><span class="n">B11</span></td><td>用作引用</td><td>大图 / 卡片菜单</td><td>use_as_reference</td><td>position</td></tr>
+      <tr><td><span class="n">B12</span></td><td>用作视频首帧 / 续写尾帧</td><td>大图 / 卡片</td><td>use_first_frame、continue_last_frame</td><td>position</td></tr>
     </table>
     <p class="note">另有卡片上的 open_preview（点卡片）、zoom_preview（放大、100% 原图带 expanded）、download_asset（下载）。</p>
   </section>
 
   <section>
-    <h2>D · 失败归因（error_category）</h2>
+    <h2>C · 失败归因（error_category）</h2>
     <p>从网关的 errorCode 推导；拿不准的一律归 provider_other。细节用 job_id 关联 worker 的 media_generation_result（带 upstream_error_code）。</p>
     <table>
-      <tr><th>error_category</th><th>errorCode</th><th>HappyWan 实际形态</th></tr>
+      <tr><th>error_category</th><th>errorCode</th><th>含义</th></tr>
       <tr><td><code>provider_content_policy</code></td><td>CONTENT_BLOCKED</td><td>内容被模型方拒绝</td></tr>
-      <tr><td><code>provider_unsupported_param</code></td><td>INVALID_REQUEST</td><td>上游 400：比例 / 分辨率 / 时长组合不被接受；也含本地参考图过大、格式不对</td></tr>
-      <tr><td><code>provider_timeout</code></td><td>TIMEOUT、GENERATION_TIMED_OUT</td><td>视频生成超时</td></tr>
+      <tr><td><code>provider_unsupported_param</code></td><td>INVALID_REQUEST</td><td>上游 400：参数组合不被模型接受；也含本地参考图过大、格式不对</td></tr>
+      <tr><td><code>provider_timeout</code></td><td>TIMEOUT、GENERATION_TIMED_OUT</td><td>生成超时</td></tr>
       <tr><td><code>provider_rate_limit</code></td><td>RATE_LIMITED</td><td>上游限流；也含我们自己的并发上限（客户端分不出）</td></tr>
       <tr><td><code>provider_other</code></td><td>UPSTREAM_5XX、REMOTE_FAILED、PROVIDER_ERROR、PROVIDER_UNAVAILABLE、EMPTY_OUTPUT、INVALID_MEDIA、CANCELLED、缺失或未知</td><td>上游 5xx、空结果</td></tr>
       <tr><td><code>quota_insufficient</code></td><td>BALANCE_LOW、PLAN_NOT_ENTITLED</td><td>余额或套餐不够</td></tr>
-      <tr><td><code>network</code></td><td>NETWORK_ERROR、UPLOAD_FAILED、DOWNLOAD_FAILED</td><td>首帧上传、成片下载失败</td></tr>
+      <tr><td><code>network</code></td><td>NETWORK_ERROR、UPLOAD_FAILED、DOWNLOAD_FAILED</td><td>参考图上传、结果下载失败</td></tr>
       <tr><td><code>internal</code></td><td>AUTH_REJECTED、CONFIG_CHANGED、NATIVE_RUNTIME_MISSING、WORKER_INTERRUPTED、SAVE_FAILED、SAVE_UNAVAILABLE</td><td>我们自己的问题</td></tr>
     </table>
-    <p class="note">HappyWan 的时长 <code>-1</code>：界面选项已剔除；万一进了请求，会在发出前被本地校验拦下，提交结果报 <code>failure_reason=local_validation</code>，不会算成模型的问题。</p>
+    <p class="note">提交失败另有 <code>failure_reason</code>：plan_gate（含分辨率门槛）、balance_gate、concurrency_gate、signed_out、local_validation（请求发出前被我们自己的参数检查拦下）、invalid_request、rate_limited、server_error、network、other。</p>
   </section>
 
   <footer>整理：张辉华 · 2026-12-10 · 代码：nexu-io/opengame 分支 feat/image-gen-tracking · 截图为本地 Studio，含 mock 状态</footer>
