@@ -49,7 +49,7 @@
   <p class="lead"><b>一句话：</b>HappyWan 走查的 13 类付费点位里，OpenGame 有对应的 8 类已能按「曝光 → 点击 → 结果」串起来，三步共用一个 <code>entry_id</code>，事件都带 <code>hub_id=happywan</code>、<code>model_id</code>、<code>modality=video</code>；没有对应 UI 的 5 类（返佣、钱包条、模型/参数锁、⚡队列、升级提速）标「无对应」，不为埋点造 UI。</p>
   <ul class="lead">
     <li><b>本 PR 新增</b>：Explore 模型卡曝光、年终首屏每个频道的曝光（含 Nano Banana 3 × HappyWan 频道）、视频时长、参考模式切换、首帧/尾帧/参考图添加与清空；生成事件补 <code>hub_id</code> 和 <code>duration_sec</code>（HappyWan 的 <code>-1</code> 自动时长报 <code>duration_auto</code>）；社区和模型主页「做同款」补案例 <code>position</code>。</li>
-    <li><b>沿用</b>：任务结果 <code>asset_generation_job_result</code>、错误分类、生成框曝光来自图片页 PR nexu-io/opengame#880；年终触点 ye_01–ye_12 来自 nexu-io/opengame#815，不重复埋。</li>
+    <li><b>沿用</b>：任务结果 <code>asset_generation_job_result</code>、错误分类、生成框曝光来自图片页 PR nexu-io/opengame#880；年终触点 ye_01–ye_12 来自 nexu-io/opengame#815（已合入 main），不重复埋。</li>
     <li><b>验收口径</b>：本地 Studio <b>云端模式</b>（<code>MOTION_DEPLOYMENT_MODE=cloud</code>，已登录），事件发到本地收集器核对字段；为不花额度，<b>生成提交、套餐门槛、成功/失败结果是页面内 mock</b>，其余均为真实页面操作。</li>
   </ul>
   <div class="flow">
@@ -92,8 +92,8 @@
     </div>
     <table>
       <tr><th></th><th>点位</th><th>事件 · area / element</th><th>关键字段</th><th></th></tr>
-      <tr><td><span class="n">H1</span></td><td>首屏 CRT 频道曝光</td><td><code>surface_view</code> · campaign_banner / slide</td><td>slide_id（<code>nano-banana-happywan</code> 等）、position、campaign_id=year_end_2026、entry_id（与首屏点击、领优惠同一个）；每个频道每次进入只报一次</td><td><span class="tag new">新增</span></td></tr>
-      <tr><td><span class="n">H2</span></td><td>模型卡 HAPPY WAN 曝光 / 点击</td><td><code>surface_view</code> · explore_featured / card；<code>ui_click</code> · explore_featured / open_studio</td><td>hub_id=happywan、entry_id（曝光和点击同一个）；卡片露出一半才算曝光，每个 hub 一次</td><td><span class="tag new">新增</span> 曝光；点击补 entry_id</td></tr>
+      <tr><td><span class="n">H1</span></td><td>首屏 CRT 频道曝光</td><td><code>surface_view</code> · campaign_banner / slide</td><td>slide_id（<code>nano-banana-happywan</code> 等）、position、campaign_id=year_end_2026、entry_id（与首屏点击、领优惠同一个）；首屏确认在视口内、且没有被 MAGI-2 弹窗遮住时才报，每个频道每次进入只报一次</td><td><span class="tag new">新增</span></td></tr>
+      <tr><td><span class="n">H2</span></td><td>模型卡 HAPPY WAN 曝光 / 点击</td><td><code>surface_view</code> · explore_featured / card；<code>ui_click</code> · explore_featured / open_studio</td><td>hub_id=happywan、entry_id（曝光和点击同一个）；卡片露出一半并停留 1 秒才算曝光（与 surface_view 既有口径一致），每个 hub 一次</td><td><span class="tag new">新增</span> 曝光；点击补 entry_id</td></tr>
     </table>
   </section>
 
@@ -111,7 +111,7 @@
     </div>
     <table>
       <tr><th></th><th>点位</th><th>事件 · area / element</th><th>关键字段</th><th></th></tr>
-      <tr><td><span class="n">H3</span></td><td>「做同款」</td><td><code>ui_click</code> · hub_hero / open_in_studio（page_name model_hub）</td><td>hub_id、hub_video_id、model_id、<b>position</b>（案例在列表中的序号，从 1 起）</td><td><span class="tag ext">补 position</span></td></tr>
+      <tr><td><span class="n">H3</span></td><td>「做同款」</td><td><code>ui_click</code> · hub_hero / open_in_studio（page_name model_hub）</td><td>hub_id、hub_video_id、model_id、<b>position</b>（按标签筛选 / 搜索后用户看到的列表里的序号，从 1 起）</td><td><span class="tag ext">补 position</span></td></tr>
       <tr><td><span class="n">H4</span></td><td>「前往创作」</td><td><code>ui_click</code> · hub_hero / open_in_studio</td><td>hub_id</td><td><span class="tag has">已有</span></td></tr>
     </table>
   </section>
@@ -172,7 +172,7 @@
     </table>
   </section>
 
-  <footer>整理：张辉华 · 2026-12-10 · 截图来自本地 Studio 云端模式；mock 状态已在图注标出。</footer>
+  <footer>PR：nexu-io/opengame#884 · 整理：张辉华 · 2026-12-10 · 截图来自本地 Studio 云端模式；mock 状态已在图注标出。</footer>
 </main>
 </body>
 </html>
